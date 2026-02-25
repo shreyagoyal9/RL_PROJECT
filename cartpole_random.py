@@ -1,0 +1,15 @@
+import gymnasium as gym
+
+env = gym.make("CartPole-v1", render_mode="human")
+
+obs, info = env.reset()
+
+for step in range(500):
+    action = env.action_space.sample()  # random action
+    obs, reward, terminated, truncated, info = env.step(action)
+
+    if terminated or truncated:
+        print("Episode finished at step:", step)
+        obs, info = env.reset()
+
+env.close()
